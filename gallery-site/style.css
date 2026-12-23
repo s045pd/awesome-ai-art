@@ -127,3 +127,14 @@ dialog::backdrop{background:rgb(0 0 0/.55)}
 @media(min-width:861px){.open .strips{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-width:360px){.mark{font-size:16px}.nav{column-gap:8px}.nav .btn{padding:8px 10px}}
+
+/* SkillBay promo */
+.sb-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#dc131b 0 34%,#ffcc0d 34% 67%,#13299e 67%);flex:none}
+.nav .sb-cta{gap:7px;padding:8px 14px}
+.nav .sb-cta .sb-sub{font-weight:500;opacity:.75}
+.sb-promo{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 8px;padding:16px 20px;background:var(--card);border-radius:var(--r);max-width:none!important}
+.sb-promo .sb-name{font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.sb-promo .sb-name:hover{text-decoration:underline}
+.sb-links{display:inline-flex;flex-wrap:wrap;gap:6px 16px;margin-left:auto}
+@media(max-width:760px){.nav .sb-cta{padding:8px 12px}.nav .sb-cta .sb-sub{display:none}}
+@media(max-width:640px){.sb-links{margin-left:0}}

@@ -23,6 +23,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-ffcc0d?style=flat-square&labelColor=121212" alt="代码使用 MIT 许可"></a>
 </p>
 
+<p align="center">
+  ✨ Powered by <a href="https://skillbay.dev"><b>SkillBay</b></a>：面向 Claude Code、Codex 和 Cursor 的 Agent Skills。先预览成品效果，再让你的 AI 智能体照着做出自己的版本。
+</p>
+
 让编程助手「做得好看一点」，得到的多半是圆角卡片加紫色渐变，和别人的一模一样。把风格说准，结果就完全不同。这个仓库帮你找到那种风格，看到它的作者，再把描述它的话直接复制走。
 
 ## 把一种风格搬进你的项目
@@ -155,6 +159,15 @@ python -m http.server -d gallery-site/_site 8000
 - **重画茶壶**：改进 [`shaders/`](shaders) 里的着色器，或者为某个分类交一个更好的。
 
 如果这里的某种风格替你省了一个晚上，点个 star，让下一个人也能找到它。
+
+## SkillBay
+
+[SkillBay](https://skillbay.dev) 提供可先试用的 Agent Skills，适用于 Claude Code、Codex、Cursor 等 AI 编程助手，涵盖网页设计、three.js 3D、WebGL 着色器、Canvas 生成艺术、视频与动效等方向。
+
+- 🏠 官网：https://skillbay.dev
+- 🧩 全部技能：[skillbay.dev/skills](https://skillbay.dev/skills)
+- 🧊 three.js 合集：[skillbay.dev/collections/three-js](https://skillbay.dev/collections/three-js) · WebGL 着色器合集：[skillbay.dev/collections/webgl-shaders](https://skillbay.dev/collections/webgl-shaders)
+- ▶️ YouTube：[youtube.com/@SkillBayDev](https://www.youtube.com/@SkillBayDev)
 
 ## 版权与许可
 

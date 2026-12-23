@@ -23,6 +23,10 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-ffcc0d?style=flat-square&labelColor=121212" alt="MIT licensed code"></a>
 </p>
 
+<p align="center">
+  ✨ Powered by <a href="https://skillbay.dev"><b>SkillBay</b></a>: agent skills for Claude Code, Codex and Cursor. Preview a finished project, then give your agent the instructions and files to build your own version.
+</p>
+
 Ask a coding agent for "something beautiful" and you get the same rounded cards and purple gradient as everyone else. Name a style precisely and you get something worth looking at. This repository is where you find that style, see who made it, and copy the words that describe it.
 
 ## Copy a style into your project
@@ -155,6 +159,15 @@ You also need `ffmpeg`. To redraw the images in this README from the shaders, ru
 - **Redraw the teapot.** Improve a shader in [`shaders/`](shaders), or send a better one for its category.
 
 If a style here saved you an evening, a star helps the next person find it.
+
+## SkillBay
+
+[SkillBay](https://skillbay.dev) is a library of agent skills you can try first, for Claude Code, Codex, Cursor and other coding agents. It covers web design, three.js 3D scenes, WebGL shaders, Canvas generative art, video and motion.
+
+- 🏠 Website: https://skillbay.dev
+- 🧩 All skills: [skillbay.dev/skills](https://skillbay.dev/skills)
+- 🧊 three.js collection: [skillbay.dev/collections/three-js](https://skillbay.dev/collections/three-js) · WebGL & shaders: [skillbay.dev/collections/webgl-shaders](https://skillbay.dev/collections/webgl-shaders)
+- ▶️ YouTube: [youtube.com/@SkillBayDev](https://www.youtube.com/@SkillBayDev)
 
 ## Credits and licence
 
