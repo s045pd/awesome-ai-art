@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the awesome-ai-art gallery (one unified X style library) into ./gallery-site/_site (override with GALLERY_OUT).
 
-Inputs : styles.jsonl (unified library), notes/*.md (detailed replication notes), assets/* (local media)
-Outputs: _site/index.html, app.js, style.css, data/styles.json, data/notes/<id>.json, assets/*
+Inputs : styles.jsonl (unified library), notes/*.md (detailed replication notes), assets/* (local media),
+         shaders/*.glsl + shaders/styles.json (the twelve teapots), gallery-site/breakdowns.json (English titles, traits)
+Outputs: _site/index.html, app.js, style.css, teapot*.js, bundle.js, fonts/*, media/*, data/styles.json,
+         data/notes/<id>.json, assets/*  (assets already in _site and newer than their source are reused)
 """
 import json, os, re, shutil, subprocess, gzip
 from pathlib import Path
@@ -20,8 +22,14 @@ MAX_IMG = 1600
 def sh(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+def fresh(src: Path, dst: Path) -> bool:
+    return dst.exists() and dst.stat().st_size > 0 and dst.stat().st_mtime > src.stat().st_mtime
+
 def opt_image(src: Path, dst_dir: Path) -> str:
     dst_dir.mkdir(parents=True, exist_ok=True)
+    for ext in ('.jpg', '.webp'):
+        if fresh(src, dst_dir / (src.stem + ext)):
+            return src.stem + ext
     im = Image.open(src)
     w, h = im.size
     scale = min(1.0, MAX_IMG / max(w, h))
@@ -42,7 +50,7 @@ def opt_video(src: Path, dst_dir: Path) -> str:
     dst_dir.mkdir(parents=True, exist_ok=True)
     name = src.stem + '.mp4'
     dst = dst_dir / name
-    if dst.exists() and dst.stat().st_mtime > src.stat().st_mtime:
+    if fresh(src, dst):
         return name
     sh(['ffmpeg', '-y', '-i', str(src), '-vf', "scale='min(1280,iw)':-2", '-c:v', 'libx264', '-preset', 'slow',
         '-crf', '27', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', str(dst)])
@@ -76,9 +84,8 @@ def make_001_cover(dst: Path):
     im.save(dst, 'JPEG', quality=86)
 
 if PUB.exists():
-    for sub in ('assets', 'data'):
-        if (PUB / sub).exists():
-            shutil.rmtree(PUB / sub)
+    if (PUB / 'data').exists():
+        shutil.rmtree(PUB / 'data')
 PUB.mkdir(parents=True, exist_ok=True)
 
 asset_map = {}  # original basename -> public path
@@ -125,6 +132,7 @@ def render_note(path: Path, ref: str) -> str:
 # ---------- unified library ----------
 rows = [json.loads(l) for l in (ROOT / 'styles.jsonl').read_text().splitlines() if l.strip()]
 cats = list(dict.fromkeys(r['category'] for r in rows if r.get('category')))
+VIDEO_HOST = 'https://video.twimg.com/'
 out, details, seen = [], {}, set()
 notes_count = 0
 for r in rows:
@@ -141,6 +149,7 @@ for r in rows:
     demo = (r.get('demo_urls') or [''])[0]
     ref = r.get('legacy_ref', '')
     has_notes = 1 if r.get('notes') else 0
+    clip = next((u for u in r.get('media_urls') or [] if u.startswith(VIDEO_HOST)), '')[len(VIDEO_HOST):]
     local_cover = ''
     if has_notes:
         notes_count += 1
@@ -171,6 +180,7 @@ for r in rows:
                 if p:
                     local_cover = p
                     media.append({'src': p, 'name': Path(lp).name, 'kind': 'image'})
+        clip = next((x['src'] for x in media if x['kind'] == 'video'), clip)
         details[key] = {
             'title': r.get('title', ''), 'tags': r.get('tags', []), 'medium': r.get('medium', ''), 'usage': r.get('usage', ''),
             'source_text': r.get('source_text', ''), 'added_at': r.get('added_at', ''), 'ref': ref,
@@ -179,7 +189,7 @@ for r in rows:
     out.append([key, r.get('author_handle', ''), r.get('author_name', ''), cats.index(r['category']) if r.get('category') in cats else -1,
                 r.get('likes'), r.get('views'), r.get('bookmarks'), (r.get('created_at') or '')[:10], t, m, thumb, demo,
                 has_notes, r.get('title', '') if has_notes else '', ref, local_cover, r.get('platform', 'x'), r.get('url', ''),
-                r.get('added_at', '')])
+                r.get('added_at', ''), clip] + ([r['notes'], r.get('tags', [])] if has_notes else []))
 
 (PUB / 'data' / 'notes').mkdir(parents=True, exist_ok=True)
 s = json.dumps({'cats': cats, 'rows': out}, ensure_ascii=False, separators=(',', ':'))
@@ -187,9 +197,31 @@ s = json.dumps({'cats': cats, 'rows': out}, ensure_ascii=False, separators=(',',
 for k, v in details.items():
     (PUB / 'data' / 'notes' / (k + '.json')).write_text(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 
+# ---------- hero: shaders, category names, English titles ----------
+styles = json.loads((ROOT / 'shaders' / 'styles.json').read_text())
+breakdowns = json.loads((SITE / 'breakdowns.json').read_text())
+if {s['id'] for s in styles} != set(cats):
+    raise SystemExit('shaders/styles.json and the categories in styles.jsonl differ')
+no_title = [d['ref'] for d in details.values() if d['ref'] not in breakdowns]
+if no_title:
+    raise SystemExit(f'gallery-site/breakdowns.json has no English title for: {no_title}')
+count = {c: sum(1 for r in rows if r.get('category') == c) for c in cats}
+glsl = {p.stem: p.read_text() for p in sorted((ROOT / 'shaders').glob('*.glsl'))}
+bundle = {'styles': [{**s, 'n': count[s['id']]} for s in styles], 'glsl': glsl, 'breakdowns': breakdowns}
+(PUB / 'bundle.js').write_text('window.ART=' + json.dumps(bundle, ensure_ascii=False, separators=(',', ':')) + ';')
+
 # ---------- static files ----------
-for f in ('index.html', 'app.js', 'style.css'):
+page = (SITE / 'index.html').read_text()
+for k, v in {'TOTAL': len(rows), 'NOTES': notes_count, 'AUTHORS': len({r['author_handle'] for r in rows if r.get('author_handle')}),
+             'MOVING': sum(1 for r in out if r[9] != 'photo'), 'CATS': len(cats)}.items():
+    page = page.replace('{{' + k + '}}', f'{v:,}')
+(PUB / 'index.html').write_text(page)
+for f in ('app.js', 'style.css', 'teapot.js', 'teapot-data.js'):
     shutil.copy2(SITE / f, PUB / f)
+shutil.copytree(SITE / 'fonts', PUB / 'fonts', dirs_exist_ok=True)
+(PUB / 'media').mkdir(exist_ok=True)
+for f in ('hero.jpg', 'social-preview.jpg'):
+    shutil.copy2(ROOT / 'docs' / 'media' / f, PUB / 'media' / f)
 (PUB / '.nojekyll').write_text('')
 
 # ---------- checks ----------
@@ -204,11 +236,13 @@ for v in details.values():
 missing = sorted(x for x in refs if not (PUB / x).exists())
 published = {str(p.relative_to(PUB)) for p in OUT_A.rglob('*') if p.is_file()}
 orphans = sorted(published - refs)
+for x in orphans:  # left over from an earlier build
+    (PUB / x).unlink()
 big = [str(p) for p in PUB.rglob('*') if p.is_file() and p.stat().st_size > 20 * 1024 * 1024]
 total = sum(p.stat().st_size for p in PUB.rglob('*') if p.is_file())
 print(json.dumps({'total': len(out), 'with_notes': notes_count, 'note_files': len(details), 'styles_json_bytes': len(s.encode()),
                   'styles_json_gzip': len(gzip.compress(s.encode())), 'asset_refs': len(refs), 'missing_assets': missing,
-                  'unreferenced_published_assets': orphans, 'files': sum(1 for p in PUB.rglob('*') if p.is_file()),
+                  'removed_stale_assets': orphans, 'files': sum(1 for p in PUB.rglob('*') if p.is_file()),
                   'total_MB': round(total / 1e6, 1), 'over_20MB': big}, ensure_ascii=False, indent=1))
 if missing:
     raise SystemExit('missing assets')
