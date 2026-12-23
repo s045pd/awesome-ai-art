@@ -1,5 +1,3 @@
-> 已迁移至 [cases/001-conceptual-editorial-covers.md](./cases/001-conceptual-editorial-covers.md)（2026-12-17）。本文件保留为兼容旧链接的副本。
-
 # 概念编辑插画封面系列（Conceptual Editorial Book-Cover System）
 
 - **收录日期**：2026-12-17

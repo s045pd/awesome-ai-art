@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build the awesome-ai-art gallery static site into ./gallery-site/_site (override with GALLERY_OUT)."""
+"""Build the awesome-ai-art gallery (one unified X style library) into ./gallery-site/_site (override with GALLERY_OUT).
+
+Inputs : styles.jsonl (unified library), notes/*.md (detailed replication notes), assets/* (local media)
+Outputs: _site/index.html, app.js, style.css, data/styles.json, data/notes/<id>.json, assets/*
+"""
 import json, os, re, shutil, subprocess, gzip
 from pathlib import Path
 import markdown
@@ -9,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / 'gallery-site'
 PUB = Path(os.environ.get('GALLERY_OUT') or (SITE / '_site')).resolve()
 ASSETS = ROOT / 'assets'
+NOTES = ROOT / 'notes'
 OUT_A = PUB / 'assets'
 MAX_IMG = 1600
 
@@ -16,13 +21,11 @@ def sh(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def opt_image(src: Path, dst_dir: Path) -> str:
-    """Resize/convert an image; returns output filename."""
     dst_dir.mkdir(parents=True, exist_ok=True)
     im = Image.open(src)
     w, h = im.size
     scale = min(1.0, MAX_IMG / max(w, h))
-    # very tall images (palette strips) keep width, cap height generously
-    if h > w * 2.2:
+    if h > w * 2.2:  # very tall images (palette strips) keep width, cap height generously
         scale = min(1.0, 900 / w)
     if scale < 1.0:
         im = im.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.LANCZOS)
@@ -67,19 +70,16 @@ def make_001_cover(dst: Path):
         d.rectangle([x, 400, x + cw, 470], fill='#00000055')
         d.rounded_rectangle([x, 440, x + cw, 470], 22, fill=c)
         d.text((x + 14, 418), labels[i], fill='white', font=F(20))
-    d.text((60, 60), '001 · 概念编辑插画封面系列', fill='#f2f2f2', font=F(44))
+    d.text((60, 60), '概念编辑插画封面系列', fill='#f2f2f2', font=F(44))
     d.text((60, 560), 'Conceptual Editorial Book-Cover System · 5 个子风格', fill='#b9bcc6', font=F(28))
     d.text((60, 700), '原参考图（站长上传的 14 张书籍卡片）未存档于 assets/，此处为占位封面', fill='#7d8190', font=F(22))
     im.save(dst, 'JPEG', quality=86)
 
-# ---------- ledger ----------
-ledger = {}
-for line in (ROOT / 'ledger.md').read_text().splitlines():
-    m = re.match(r'\| (\d{3}) \|', line)
-    if not m:
-        continue
-    cells = [c.strip() for c in line.strip().strip('|').split('|')]
-    ledger[cells[0]] = cells
+if PUB.exists():
+    for sub in ('assets', 'data'):
+        if (PUB / sub).exists():
+            shutil.rmtree(PUB / sub)
+PUB.mkdir(parents=True, exist_ok=True)
 
 asset_map = {}  # original basename -> public path
 def process_asset(name):
@@ -90,161 +90,125 @@ def process_asset(name):
         return None
     ext = src.suffix.lower()
     if ext in ('.jpg', '.jpeg', '.png', '.webp'):
-        out = opt_image(src, OUT_A / 'cases')
+        out = opt_image(src, OUT_A)
     elif ext == '.mp4':
-        out = opt_video(src, OUT_A / 'cases')
+        out = opt_video(src, OUT_A)
     else:
-        (OUT_A / 'cases').mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, OUT_A / 'cases' / name)
+        OUT_A.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, OUT_A / name)
         out = name
-    asset_map[name] = 'assets/cases/' + out
+    asset_map[name] = 'assets/' + out
     return asset_map[name]
 
 COVER_PREF = {
-    '001': None,
-    '002': '002-thecuvii-allo-card.jpg',
-    '003': '003-threejs-crossroad-preview.jpg',
-    '004': '004-ig-DgkceFOoIMu-slide01-cover.jpg',
-    '005': '005-threejs-slipslide-preview.jpg',
-    '006': '006-kaitoai-attention-preview.jpg',
-    '007': '007-shellywangcat-preview.jpg',
-    '008': '008-pierscowburn-jelly-preview.jpg',
-    '009': '009-ethanm876-stickman-v1-preview.jpg',
-    '010': '010-amananimates-footer-preview.jpg',
-    '011': '011-heydamir-icons-contact-sheet.jpg',
-    '012': '012-heyyashd-app-preview.jpg',
-    '013': '013-polymetai-palettes-contact-sheet.jpg',
-    '014': '014-pulkit-kudiwal-bot-ad-preview.jpg',
-    '015': '015-fromultraviolet-misty-town-preview.jpg',
-    '016': '016-nerunerumare-snow-night-preview.jpg',
-    '017': '017-drugondragon-riso-wireframe-city.jpg',
+    '002': '002-thecuvii-allo-card.jpg', '003': '003-threejs-crossroad-preview.jpg',
+    '004': '004-ig-DgkceFOoIMu-slide01-cover.jpg', '005': '005-threejs-slipslide-preview.jpg',
+    '006': '006-kaitoai-attention-preview.jpg', '007': '007-shellywangcat-preview.jpg',
+    '008': '008-pierscowburn-jelly-preview.jpg', '009': '009-ethanm876-stickman-v1-preview.jpg',
+    '010': '010-amananimates-footer-preview.jpg', '011': '011-heydamir-icons-contact-sheet.jpg',
+    '012': '012-heyyashd-app-preview.jpg', '013': '013-polymetai-palettes-contact-sheet.jpg',
+    '014': '014-pulkit-kudiwal-bot-ad-preview.jpg', '015': '015-fromultraviolet-misty-town-preview.jpg',
+    '016': '016-nerunerumare-snow-night-preview.jpg', '017': '017-drugondragon-riso-wireframe-city.jpg',
 }
 
-cases = []
-for cf in sorted((ROOT / 'cases').glob('*.md')):
-    cid = cf.name[:3]
-    body = cf.read_text()
-    if cid == '001':
-        # drop compatibility pointer line
-        body = re.sub(r'^> 已迁移至.*\n', '', body, flags=re.M)
-    names = sorted(set(re.findall(r'(' + cid + r'-[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|mp4|woff2))', body)) |
-                   {p.name for p in ASSETS.glob(cid + '-*')})
-    media = []
-    for n in names:
-        p = process_asset(n)
-        if not p:
-            continue
-        kind = 'video' if n.endswith('.mp4') else ('font' if n.endswith('.woff2') else 'image')
-        media.append({'src': p, 'name': n, 'kind': kind})
-    # rewrite references to public paths
+def render_note(path: Path, ref: str) -> str:
+    body = path.read_text()
     def repl(m):
-        n = m.group(1)
-        return asset_map.get(n, m.group(0))
-    body_rw = re.sub(r'(?:./)?(?:\.\./)?assets/(' + cid + r'-[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|mp4|woff2))', repl, body)
-    html = markdown.markdown(body_rw, extensions=['tables', 'fenced_code', 'sane_lists', 'nl2br'])
-    # inline images for public asset refs in text
-    html = re.sub(r'(assets/cases/[A-Za-z0-9._-]+\.(?:jpg|webp|png))', r'<a href="\1" target="_blank" rel="noreferrer noopener"><img class="inline-thumb" loading="lazy" src="\1" alt=""></a>', html)
+        return asset_map.get(m.group(1), m.group(0))
+    body = re.sub(r'(?:\.\./|\./)?assets/([A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|mp4|woff2))', repl, body)
+    html = markdown.markdown(body, extensions=['tables', 'fenced_code', 'sane_lists', 'nl2br'])
+    html = re.sub(r'(assets/[A-Za-z0-9._-]+\.(?:jpg|webp|png))', r'<a href="\1" target="_blank" rel="noreferrer noopener"><img class="inline-thumb" loading="lazy" src="\1" alt=""></a>', html)
     html = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<>"\')）]+)', r'<a href="\1" target="_blank" rel="noreferrer noopener">\1</a>', html)
-    html = re.sub(r'(assets/cases/[A-Za-z0-9._-]+\.mp4)', r'<a href="\1" target="_blank" rel="noreferrer noopener">▶ \1</a>', html)
-    row = ledger.get(cid, [])
-    title = row[1] if row else cf.stem
-    h1 = re.search(r'^# (.+)$', body, re.M)
-    src_links = []
-    if row:
-        src_links = re.findall(r'\((https?://[^)]+)\)', row[5])
-    if not src_links:
-        src_links = re.findall(r'来源链接\s*\|\s*(https?://[^\s|]+)', body)[:1]
-    cover_name = COVER_PREF.get(cid)
-    if cid == '001':
-        (OUT_A / 'cases').mkdir(parents=True, exist_ok=True)
-        make_001_cover(OUT_A / 'cases' / '001-placeholder-cover.jpg')
-        cover = 'assets/cases/001-placeholder-cover.jpg'
-    else:
-        cover = process_asset(cover_name) if cover_name else None
-        if not cover:
-            imgs = [m for m in media if m['kind'] == 'image']
-            cover = imgs[0]['src'] if imgs else ''
-    tags = [t.strip() for t in re.split(r'[、,，]', row[3])] if row else []
-    cases.append({
-        'id': cid, 'title': title, 'heading': h1.group(1) if h1 else title,
-        'medium': row[2] if row else '', 'tags': tags, 'usage': row[4] if row else '',
-        'source_text': re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', row[5]) if row else '',
-        'source_links': src_links, 'date': row[7] if row else '',
-        'cover': cover, 'media': media, 'html': html,
-    })
+    html = re.sub(r'(assets/[A-Za-z0-9._-]+\.mp4)', r'<a href="\1" target="_blank" rel="noreferrer noopener">▶ \1</a>', html)
+    return html
 
-(PUB / 'data').mkdir(parents=True, exist_ok=True)
-(PUB / 'data' / 'cases.json').write_text(json.dumps(cases, ensure_ascii=False, separators=(',', ':')))
-
-# ---------- scouting 16 ----------
-sc = ROOT / 'scouting'
-md = (sc / '2026-12-21-x-frontend-visual-styles.md').read_text()
-scout_assets = sc / '2026-12-21-assets'
-(OUT_A / 'scouting').mkdir(parents=True, exist_ok=True)
-items = []
-section = ''
-blocks = re.split(r'\n(?=## |### )', md)
-for b in blocks:
-    if b.startswith('## '):
-        section = b.splitlines()[0][3:].strip()
-        continue
-    m = re.match(r'### (S\d+)｜(.+)', b)
-    if not m:
-        continue
-    sid, title = m.group(1), m.group(2).strip()
-    fields = {}
-    for ln in b.splitlines()[1:]:
-        fm = re.match(r'- \*\*(.+?)\*\*：(.+)', ln)
-        if fm:
-            fields[fm.group(1)] = fm.group(2).strip()
-    src = fields.get('来源', '')
-    url = re.search(r'https://x\.com/\S+?/status/\d+', src)
-    author = re.search(r'@\w+', src)
-    likes = re.search(r'赞 (\d+)', src)
-    bms = re.search(r'收藏 (\d+)', src)
-    img = next(iter(sorted(scout_assets.glob(sid + '-*.jpg'))), None)
-    img_path = 'assets/scouting/' + opt_image(img, OUT_A / 'scouting') if img else ''
-    items.append({'id': sid, 'title': title, 'section': section, 'url': url.group(0) if url else '',
-                  'author': author.group(0) if author else '', 'likes': int(likes.group(1)) if likes else None,
-                  'bookmarks': int(bms.group(1)) if bms else None, 'source': src, 'visual': fields.get('视觉特征拆解', ''),
-                  'stack': fields.get('前端复刻技术栈', ''), 'usage': fields.get('适合做什么产品', ''), 'image': img_path,
-                  'top5': sid in ('S09', 'S02', 'S13', 'S01', 'S08')})
-sheets = ['assets/scouting/' + opt_image(scout_assets / f, OUT_A / 'scouting') for f in ('contact-sheet-1.jpg', 'contact-sheet-2.jpg')]
-top5_md = md.split('## Top 5', 1)
-extra_html = markdown.markdown('## Top 5' + top5_md[1], extensions=['tables']) if len(top5_md) > 1 else ''
-extra_html = re.sub(r'(?<!href=")(https?://[^\s<>"\')）]+)', r'<a href="\1" target="_blank" rel="noreferrer noopener">\1</a>', extra_html)
-(PUB / 'data' / 'scouting.json').write_text(json.dumps({'items': items, 'sheets': sheets, 'top5_html': extra_html}, ensure_ascii=False, separators=(',', ':')))
-
-# ---------- x10k ----------
-rows = [json.loads(l) for l in (ROOT / 'x-10k' / 'styles.jsonl').read_text().splitlines() if l.strip()]
-cats = list(dict.fromkeys(r['category'] for r in rows))
-out = []
-seen = set()
+# ---------- unified library ----------
+rows = [json.loads(l) for l in (ROOT / 'styles.jsonl').read_text().splitlines() if l.strip()]
+cats = list(dict.fromkeys(r['category'] for r in rows if r.get('category')))
+out, details, seen = [], {}, set()
+notes_count = 0
 for r in rows:
-    if r['id'] in seen:
-        continue
-    seen.add(r['id'])
-    thumb = next((u for u in r['media_urls'] if 'pbs.twimg.com' in u), '')
-    mt = r['media_type'].split(',')
+    key = r['id']
+    if key in seen:
+        raise SystemExit(f'duplicate id in styles.jsonl: {key}')
+    seen.add(key)
+    thumb = next((u for u in r.get('media_urls') or [] if 'pbs.twimg.com' in u), '')
+    mt = (r.get('media_type') or 'photo').split(',')
     m = 'video' if 'video' in mt else ('animated_gif' if 'animated_gif' in mt else 'photo')
-    t = re.sub(r'\s*https://t\.co/\w+', '', r['text']).strip()
+    t = re.sub(r'\s*https://t\.co/\w+', '', r.get('text') or '').strip()
     if len(t) > 200:
         t = t[:200] + '…'
     demo = (r.get('demo_urls') or [''])[0]
-    out.append([r['id'], r['author_handle'], r['author_name'], cats.index(r['category']), r['likes'], r['views'],
-                r['bookmarks'], r['created_at'][:10], t, m, thumb, demo])
+    ref = r.get('legacy_ref', '')
+    has_notes = 1 if r.get('notes') else 0
+    local_cover = ''
+    if has_notes:
+        notes_count += 1
+        note_path = ROOT / r['notes']
+        media = []
+        if ref and not ref.startswith('S'):
+            names = sorted(set(re.findall(r'(' + ref + r'-[A-Za-z0-9._-]+\.(?:jpg|jpeg|png|webp|mp4|woff2))', note_path.read_text())) |
+                           {p.name for p in ASSETS.glob(ref + '-*')})
+            for n in names:
+                p = process_asset(n)
+                if not p:
+                    continue
+                kind = 'video' if n.endswith('.mp4') else ('font' if n.endswith('.woff2') else 'image')
+                media.append({'src': p, 'name': n, 'kind': kind})
+            if ref == '001':
+                OUT_A.mkdir(parents=True, exist_ok=True)
+                make_001_cover(OUT_A / '001-placeholder-cover.jpg')
+                local_cover = 'assets/001-placeholder-cover.jpg'
+            else:
+                local_cover = process_asset(COVER_PREF.get(ref, '')) or ''
+                if not local_cover:
+                    imgs = [x for x in media if x['kind'] == 'image']
+                    local_cover = imgs[0]['src'] if imgs else ''
+        else:
+            lp = r.get('local_preview') or ''
+            if lp:
+                p = process_asset(Path(lp).name)
+                if p:
+                    local_cover = p
+                    media.append({'src': p, 'name': Path(lp).name, 'kind': 'image'})
+        details[key] = {
+            'title': r.get('title', ''), 'tags': r.get('tags', []), 'medium': r.get('medium', ''), 'usage': r.get('usage', ''),
+            'source_text': r.get('source_text', ''), 'added_at': r.get('added_at', ''), 'ref': ref,
+            'note': r['notes'], 'media': media, 'html': render_note(note_path, ref),
+        }
+    out.append([key, r.get('author_handle', ''), r.get('author_name', ''), cats.index(r['category']) if r.get('category') in cats else -1,
+                r.get('likes'), r.get('views'), r.get('bookmarks'), (r.get('created_at') or '')[:10], t, m, thumb, demo,
+                has_notes, r.get('title', '') if has_notes else '', ref, local_cover, r.get('platform', 'x'), r.get('url', ''),
+                r.get('added_at', '')])
+
+(PUB / 'data' / 'notes').mkdir(parents=True, exist_ok=True)
 s = json.dumps({'cats': cats, 'rows': out}, ensure_ascii=False, separators=(',', ':'))
-(PUB / 'data' / 'x10k.json').write_text(s)
+(PUB / 'data' / 'styles.json').write_text(s)
+for k, v in details.items():
+    (PUB / 'data' / 'notes' / (k + '.json')).write_text(json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 
 # ---------- static files ----------
 for f in ('index.html', 'app.js', 'style.css'):
     shutil.copy2(SITE / f, PUB / f)
 (PUB / '.nojekyll').write_text('')
 
+# ---------- checks ----------
+refs = set()
+for row in out:
+    if row[15]:
+        refs.add(row[15])
+for v in details.values():
+    for mm in v['media']:
+        refs.add(mm['src'])
+    refs.update(re.findall(r'(?:href|src)="(assets/[^"]+)"', v['html']))
+missing = sorted(x for x in refs if not (PUB / x).exists())
+published = {str(p.relative_to(PUB)) for p in OUT_A.rglob('*') if p.is_file()}
+orphans = sorted(published - refs)
 big = [str(p) for p in PUB.rglob('*') if p.is_file() and p.stat().st_size > 20 * 1024 * 1024]
 total = sum(p.stat().st_size for p in PUB.rglob('*') if p.is_file())
-print(json.dumps({'cases': len(cases), 'scouting': len(items), 'x10k': len(out), 'x10k_bytes': len(s.encode()),
-                  'x10k_gzip': len(gzip.compress(s.encode())), 'files': sum(1 for p in PUB.rglob('*') if p.is_file()),
-                  'total_MB': round(total / 1e6, 1), 'over_20MB': big}, ensure_ascii=False))
-for c in cases:
-    print(c['id'], c['cover'], len(c['media']), c['source_links'][:1], c['title'][:30])
+print(json.dumps({'total': len(out), 'with_notes': notes_count, 'note_files': len(details), 'styles_json_bytes': len(s.encode()),
+                  'styles_json_gzip': len(gzip.compress(s.encode())), 'asset_refs': len(refs), 'missing_assets': missing,
+                  'unreferenced_published_assets': orphans, 'files': sum(1 for p in PUB.rglob('*') if p.is_file()),
+                  'total_MB': round(total / 1e6, 1), 'over_20MB': big}, ensure_ascii=False, indent=1))
+if missing:
+    raise SystemExit('missing assets')
