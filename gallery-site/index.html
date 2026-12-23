@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>awesome-ai-art · 美术风格库</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span><h1>美术风格库</h1><span class="sub">awesome-ai-art</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="cases" role="tab">正式台账 <span class="cnt" id="cnt-cases">15</span></button>
+    <button class="tab" data-tab="x10k" role="tab">X 风格库 <span class="cnt" id="cnt-x10k">4,994</span></button>
+    <button class="tab" data-tab="scout" role="tab">精选前端 <span class="cnt" id="cnt-scout">16</span> 套</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 正式台账 -->
+  <section id="tab-cases" class="panel">
+    <div class="toolbar"><input id="case-search" class="search" type="search" placeholder="搜索案例编号、名称、标签…" autocomplete="off"><span class="muted" id="case-result"></span></div>
+    <div id="case-grid" class="grid cases"></div>
+  </section>
+
+  <!-- X 风格库 -->
+  <section id="tab-x10k" class="panel hidden">
+    <div class="toolbar filters">
+      <input id="x-search" class="search" type="search" placeholder="搜索正文、@作者、分类、帖子 ID…" autocomplete="off">
+      <div class="seg" id="x-media">
+        <button class="active" data-v="all">全部</button><button data-v="video">视频</button><button data-v="photo">图片</button><button data-v="animated_gif">动图</button>
+      </div>
+      <div class="seg" id="x-likes">
+        <span class="lbl">最低赞</span>
+        <button class="active" data-v="0">不限</button><button data-v="100">100+</button><button data-v="500">500+</button><button data-v="1000">1k+</button><button data-v="5000">5k+</button><button data-v="10000">10k+</button>
+      </div>
+      <label class="sortlbl">排序
+        <select id="x-sort">
+          <option value="likes">点赞最高</option>
+          <option value="bookmarks">书签最多</option>
+          <option value="views">浏览最多</option>
+          <option value="newest">最新</option>
+        </select>
+      </label>
+    </div>
+    <div class="pills" id="x-cats"></div>
+    <div class="statusbar"><span id="x-result" class="muted"></span><span id="x-loading" class="muted"></span></div>
+    <div id="x-grid" class="masonry"></div>
+    <div class="more-wrap"><button id="x-more" class="btn more">加载更多</button></div>
+  </section>
+
+  <!-- 精选前端 16 -->
+  <section id="tab-scout" class="panel hidden">
+    <div class="sheets" id="scout-sheets"></div>
+    <div id="scout-grid" class="grid scout"></div>
+    <div id="scout-top5" class="doc"></div>
+  </section>
+</main>
+
+<div id="drawer" class="drawer hidden" aria-hidden="true">
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true">
+    <div class="drawer-head">
+      <div id="drawer-title"></div>
+      <div class="drawer-actions"><a id="drawer-src" class="btn" target="_blank" rel="noreferrer noopener">原帖 ↗</a><button class="btn icon" data-close aria-label="关闭">✕</button></div>
+    </div>
+    <div id="drawer-media" class="drawer-media"></div>
+    <article id="drawer-body" class="doc"></article>
+  </aside>
+</div>
+
+<div id="lightbox" class="lightbox hidden"><img alt="" referrerpolicy="no-referrer"><button class="btn icon" aria-label="关闭">✕</button></div>
+<div id="toast" class="toast hidden">已复制链接</div>
+<noscript>需要启用 JavaScript 才能浏览。</noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

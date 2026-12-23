@@ -1,0 +1,13 @@
+# build output
+gallery-site/_site/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# caches / OS
+.wcache/
+.DS_Store
+Thumbs.db
