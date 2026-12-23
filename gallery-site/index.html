@@ -1,63 +1,115 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="color-scheme" content="dark">
-<title>awesome-ai-art · X 风格库</title>
-<meta name="description" content="可用代码实现的视觉 / 美术风格集合：X 风格库，含分类、互动数据、原帖链接与详细拆解笔记。">
+<title>awesome-ai-art: {{TOTAL}} art references you can rebuild in code</title>
+<meta name="description" content="A searchable library of {{TOTAL}} visual styles for CSS, SVG, Canvas, WebGL and Three.js. {{NOTES}} are taken apart into prompts for your coding agent, and {{CATS}} live shaders show the range.">
+<link rel="canonical" href="https://s045pd.github.io/awesome-ai-art/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://s045pd.github.io/awesome-ai-art/">
+<meta property="og:title" content="{{TOTAL}} art references you can rebuild in code">
+<meta property="og:description" content="One teapot, twelve live shaders, and the library behind them.">
+<meta property="og:image" content="https://s045pd.github.io/awesome-ai-art/media/social-preview.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23dc131b' d='M0 0h11v32H0z'/><path fill='%23ffcc0d' d='M11 0h10v32H11z'/><path fill='%2313299e' d='M21 0h11v32H21z'/><path fill='%23fff' d='M10 12h13l3-3 2 1-4 6q-1 7-5 8h-6q-3-1-4-4-5-1-5-5 0-3 6-3zm0 2q-4 0-4 1 0 2 3 3zm3-3q0-2 3-3 0-1-1-2h4l-1 2q3 1 3 3z'/></svg>">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+<script>
+(() => { let l; try { l = localStorage.lang } catch (e) {} l = l || new URLSearchParams(location.search).get('lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en'); document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; })();
+</script>
 </head>
 <body>
-<header class="top">
-  <div class="brand"><span class="dot"></span><h1>X 风格库</h1><span class="sub">awesome-ai-art</span><span class="cnt" id="cnt-total"></span></div>
-  <a class="repo" href="https://github.com/s045pd/awesome-ai-art" target="_blank" rel="noreferrer noopener">GitHub ↗</a>
+<a class="skip" href="#library"><span lang="en">Skip to the library</span><span lang="zh-CN">跳到风格库</span></a>
+
+<header class="nav">
+  <a class="mark" href="./">awesome-ai-art</a>
+  <nav>
+    <a href="#breakdowns"><span lang="en">Breakdowns</span><span lang="zh-CN">风格拆解</span></a>
+    <a href="#library"><span lang="en">Library</span><span lang="zh-CN">风格库</span></a>
+    <a href="#data"><span lang="en">Data</span><span lang="zh-CN">数据</span></a>
+  </nav>
+  <button id="lang" class="quiet" type="button"><span lang="en">中文</span><span lang="zh-CN">English</span></button>
+  <a class="btn solid" href="https://github.com/s045pd/awesome-ai-art" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m8 .9 2.2 4.5 4.9.7-3.5 3.5.8 4.9L8 12.200l-4.400 2.300.8-4.900L.9 6.100l4.900-.7z"/></svg><span lang="en">Star<i class="long"> on GitHub</i></span><span lang="zh-CN"><i class="long">GitHub </i>点星</span></a>
 </header>
 
 <main>
-  <div class="toolbar filters">
-    <input id="x-search" class="search" type="search" placeholder="搜索风格名称、正文、@作者、标签、分类、帖子 ID…" autocomplete="off">
-    <div class="seg" id="x-media">
-      <button class="active" data-v="all">全部</button><button data-v="video">视频</button><button data-v="photo">图片</button><button data-v="animated_gif">动图</button>
-    </div>
-    <div class="seg" id="x-likes">
-      <span class="lbl">最低赞</span>
-      <button class="active" data-v="0">不限</button><button data-v="100">100+</button><button data-v="500">500+</button><button data-v="1000">1k+</button><button data-v="5000">5k+</button><button data-v="10000">10k+</button>
-    </div>
-    <label class="toggle"><input type="checkbox" id="x-notes"> 仅看含详细拆解 <span class="n" id="cnt-notes"></span></label>
-    <label class="sortlbl">排序
-      <select id="x-sort">
-        <option value="likes">点赞最高</option>
-        <option value="bookmarks">书签最多</option>
-        <option value="views">浏览最多</option>
-        <option value="newest">最新</option>
-        <option value="notes">含详细拆解优先</option>
-      </select>
-    </label>
+<section class="hero">
+  <div class="intro">
+    <h1><span lang="en">{{TOTAL}} art references you can rebuild in code</span><span lang="zh-CN">{{TOTAL}} 个能用代码复刻的美术风格</span></h1>
+    <p><span lang="en">This is one teapot, drawn live by twelve shaders, one for each category in the library. Open a strip to see it whole and the page dresses to match. Drag to turn the pot.</span><span lang="zh-CN">这是同一只茶壶，由 12 个着色器实时绘制，每个对应风格库的一个分类。点开任意一条，看它的完整画面，整个页面也会换上那种风格。拖动可以转动茶壶。</span></p>
   </div>
-  <div class="pills" id="x-cats"></div>
-  <div class="statusbar"><span id="x-result" class="muted"></span><span id="x-loading" class="muted"></span></div>
-  <div id="x-grid" class="masonry"></div>
-  <div class="more-wrap"><button id="x-more" class="btn more hidden">加载更多</button></div>
+  <div id="stage" class="stage">
+    <canvas id="pot" role="img" aria-label="A teapot cut into twelve vertical strips, each drawn in a different art style"></canvas>
+  </div>
+  <div id="strips" class="strips"></div>
+  <div id="caption" class="caption" hidden>
+    <div><h2 id="cap-look"></h2><p id="cap-how"></p></div>
+    <div class="acts">
+      <button id="cap-browse" class="btn solid" type="button"></button>
+      <button id="cap-copy" class="btn" type="button"><span lang="en">Copy shader</span><span lang="zh-CN">复制着色器</span></button>
+      <a id="cap-src" class="btn" target="_blank" rel="noopener"><span lang="en">Read the GLSL</span><span lang="zh-CN">看 GLSL 源码</span></a>
+      <button id="cap-all" class="btn" type="button"><span lang="en">Show all twelve</span><span lang="zh-CN">回到十二条</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="breakdowns" class="band">
+  <div class="head">
+    <h2><span lang="en">{{NOTES}} styles taken apart, ready to paste into your coding agent</span><span lang="zh-CN">{{NOTES}} 种风格已拆解，复制提示词就能交给编程助手</span></h2>
+    <p><span lang="en">Each prompt carries the style’s traits and links to a full breakdown: palette, type, motion timing and rebuild steps. The breakdowns are written in Chinese, which coding models read without trouble.</span><span lang="zh-CN">提示词里带有风格特征，并链接到完整拆解：配色、字体、动效节奏和复刻步骤。</span></p>
+  </div>
+  <div id="cases" class="cases"></div>
+  <button id="cases-more" class="btn wide" type="button"></button>
+</section>
+
+<section id="library" class="band">
+  <div class="head">
+    <h2><span lang="en">The whole library</span><span lang="zh-CN">完整风格库</span></h2>
+    <p><span lang="en">Collected from X and filtered down to work that code can reproduce. Tiles with motion play when you point at them.</span><span lang="zh-CN">收集自 X，只留下代码能实现的作品。指针停在缩略图上即可播放动态。</span></p>
+  </div>
+  <div id="cats" class="chips"></div>
+  <div class="tools">
+    <input id="q" type="search" autocomplete="off">
+    <select id="media"></select>
+    <select id="likes"></select>
+    <select id="sort"></select>
+    <button id="random" class="btn" type="button"><span lang="en">Surprise me</span><span lang="zh-CN">随机一条</span></button>
+  </div>
+  <p id="count" class="count" role="status"></p>
+  <div id="grid" class="grid"></div>
+  <button id="more" class="btn wide" type="button" hidden></button>
+</section>
+
+<section id="data" class="band data">
+  <div class="head">
+    <h2><span lang="en">Take the data with you</span><span lang="zh-CN">把数据带走</span></h2>
+    <p><span lang="en">Every entry is one line of JSON with author, text, category, media links, engagement and the original post.</span><span lang="zh-CN">每条记录是一行 JSON，包含作者、正文、分类、媒体链接、互动数据和原帖地址。</span></p>
+  </div>
+  <dl>
+    <div><dt>{{TOTAL}}</dt><dd><span lang="en">entries, deduplicated</span><span lang="zh-CN">条去重记录</span></dd></div>
+    <div><dt>{{MOVING}}</dt><dd><span lang="en">with motion</span><span lang="zh-CN">条带动态</span></dd></div>
+    <div><dt>{{AUTHORS}}</dt><dd><span lang="en">artists and studios</span><span lang="zh-CN">位作者与工作室</span></dd></div>
+    <div><dt>{{CATS}}</dt><dd><span lang="en">categories</span><span lang="zh-CN">个分类</span></dd></div>
+  </dl>
+  <div class="code"><pre><code id="snippet">curl -sLO https://raw.githubusercontent.com/s045pd/awesome-ai-art/main/styles.jsonl
+jq -r 'select(.category=="print-halftone-dither" and .likes>1000) | .url' styles.jsonl</code></pre><button class="btn" type="button" data-copy-el="snippet"><span lang="en">Copy</span><span lang="zh-CN">复制</span></button></div>
+</section>
 </main>
 
-<div id="drawer" class="drawer hidden" aria-hidden="true">
-  <div class="drawer-backdrop" data-close></div>
-  <aside class="drawer-panel" role="dialog" aria-modal="true">
-    <div class="drawer-head">
-      <div id="drawer-title"></div>
-      <div class="drawer-actions"><a id="drawer-src" class="btn" target="_blank" rel="noreferrer noopener">原帖 ↗</a><button class="btn icon" data-close aria-label="关闭">✕</button></div>
-    </div>
-    <div id="drawer-media" class="drawer-media"></div>
-    <article id="drawer-body" class="doc"></article>
-  </aside>
-</div>
+<footer class="band foot">
+  <p><span lang="en">Code, shaders and notes are MIT. Images and videos belong to the artists who made them and are indexed here for study. If yours should not be here, <a href="https://github.com/s045pd/awesome-ai-art/issues/new">open an issue</a> and it will be removed.</span><span lang="zh-CN">代码、着色器与笔记使用 MIT 许可。图片和视频归原作者所有，这里仅作索引与学习之用。如果你的作品不该出现在这里，<a href="https://github.com/s045pd/awesome-ai-art/issues/new">提一个 issue</a> 即可移除。</span></p>
+  <p><a href="https://github.com/s045pd/awesome-ai-art">GitHub</a><a href="https://github.com/s045pd/awesome-ai-art/tree/main/shaders"><span lang="en">Shaders</span><span lang="zh-CN">着色器</span></a><a href="https://github.com/s045pd/awesome-ai-art/tree/main/notes"><span lang="en">Notes</span><span lang="zh-CN">拆解笔记</span></a><a href="https://github.com/s045pd/awesome-ai-art/blob/main/LIBRARY.md"><span lang="en">How it was filtered</span><span lang="zh-CN">收录与清洗方法</span></a></p>
+</footer>
 
-<div id="lightbox" class="lightbox hidden"><img alt="" referrerpolicy="no-referrer"><button class="btn icon" aria-label="关闭">✕</button></div>
-<div id="toast" class="toast hidden">已复制链接</div>
-<noscript>需要启用 JavaScript 才能浏览。</noscript>
-<script src="app.js" defer></script>
+<dialog id="sheet"><div class="sheet-head"><h2 id="s-title"></h2><button id="s-close" class="btn" type="button"><span lang="en">Close</span><span lang="zh-CN">关闭</span></button></div><div id="s-body"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="band">This gallery needs JavaScript. The same data is in styles.jsonl on GitHub.</p></noscript>
+<script src="bundle.js"></script>
+<script src="teapot-data.js"></script>
+<script src="teapot.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
