@@ -115,7 +115,7 @@ COVER_PREF = {
     '010': '010-amananimates-footer-preview.jpg', '011': '011-heydamir-icons-contact-sheet.jpg',
     '012': '012-heyyashd-app-preview.jpg', '013': '013-polymetai-palettes-contact-sheet.jpg',
     '014': '014-pulkit-kudiwal-bot-ad-preview.jpg', '015': '015-fromultraviolet-misty-town-preview.jpg',
-    '016': '016-nerunerumare-snow-night-preview.jpg', '017': '017-drugondragon-riso-wireframe-city.jpg',
+    '016': '016-nerunerumare-snow-night-preview.jpg', '017': '017-drugondragon-riso-wireframe-city.jpg', '018': '018-devteamdrew-chalk-run-preview.jpg',
 }
 
 def render_note(path: Path, ref: str) -> str:

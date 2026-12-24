@@ -5,8 +5,8 @@
 <h1 align="center">awesome-ai-art</h1>
 
 <p align="center">
-  <b>5,027 art references you can rebuild in code.</b><br>
-  33 are taken apart into prompts for your coding agent, and 12 live shaders show the range.
+  <b>5,028 art references you can rebuild in code.</b><br>
+  34 are taken apart into prompts for your coding agent, and 12 live shaders show the range.
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/s045pd/awesome-ai-art/stargazers"><img src="https://img.shields.io/github/stars/s045pd/awesome-ai-art?style=flat-square&color=dc131b&labelColor=121212" alt="GitHub stars"></a>
-  <a href="styles.jsonl"><img src="https://img.shields.io/badge/references-5%2C027-13299e?style=flat-square&labelColor=121212" alt="5,027 references"></a>
+  <a href="styles.jsonl"><img src="https://img.shields.io/badge/references-5%2C028-13299e?style=flat-square&labelColor=121212" alt="5,028 references"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-ffcc0d?style=flat-square&labelColor=121212" alt="MIT licensed code"></a>
 </p>
 
@@ -31,7 +31,7 @@ Ask a coding agent for "something beautiful" and you get the same rounded cards 
 
 ## Copy a style into your project
 
-1. Open the [gallery](https://s045pd.github.io/awesome-ai-art/#breakdowns) and pick one of the 33 breakdowns.
+1. Open the [gallery](https://s045pd.github.io/awesome-ai-art/#breakdowns) and pick one of the 34 breakdowns.
 2. Press **Copy prompt**.
 3. Paste it into Claude Code, Cursor, Codex or any other coding agent, and say what you want built.
 
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/s045pd/awesome-ai-art/main/notes/017-drugondra
 Keep the traits, but use my own subject, copy and brand. Do not reproduce the original artwork or logos.
 ```
 
-Twelve of the 33, each linked to its breakdown and its author:
+Twelve of the 34, each linked to its breakdown and its author:
 
 <table>
 <tr>
@@ -125,7 +125,7 @@ jq -r 'select(.category == "print-halftone-dither" and .likes > 1000) | "\(.like
 | `media_type`, `media_urls`, `demo_urls` | image, video or GIF, plus any linked demo |
 | `likes`, `bookmarks`, `reposts`, `views` | engagement when it was collected |
 | `text`, `created_at` | the post itself |
-| `notes`, `title`, `tags` | only on the 33 entries with a breakdown |
+| `notes`, `title`, `tags` | only on the 34 entries with a breakdown |
 
 Everything here passed one test: could it be made with code? Live action, photography, film stills and physical objects were filtered out. The full rules are in [LIBRARY.md](LIBRARY.md) (Chinese).
 
