@@ -5,8 +5,8 @@
 <h1 align="center">awesome-ai-art</h1>
 
 <p align="center">
-  <b>5,028 个能用代码复刻的美术风格</b><br>
-  34 种已拆解成可直接交给编程助手的提示词，另有 12 个实时着色器
+  <b>5,029 个能用代码复刻的美术风格</b><br>
+  35 种已拆解成可直接交给编程助手的提示词，另有 12 个实时着色器
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://github.com/s045pd/awesome-ai-art/stargazers"><img src="https://img.shields.io/github/stars/s045pd/awesome-ai-art?style=flat-square&color=dc131b&labelColor=121212" alt="GitHub stars"></a>
-  <a href="styles.jsonl"><img src="https://img.shields.io/badge/references-5%2C028-13299e?style=flat-square&labelColor=121212" alt="5,028 条风格"></a>
+  <a href="styles.jsonl"><img src="https://img.shields.io/badge/references-5%2C029-13299e?style=flat-square&labelColor=121212" alt="5,029 条风格"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-ffcc0d?style=flat-square&labelColor=121212" alt="代码使用 MIT 许可"></a>
 </p>
 
@@ -31,7 +31,7 @@
 
 ## 把一种风格搬进你的项目
 
-1. 打开[展示站](https://s045pd.github.io/awesome-ai-art/?lang=zh#breakdowns)，从 34 份拆解里挑一种。
+1. 打开[展示站](https://s045pd.github.io/awesome-ai-art/?lang=zh#breakdowns)，从 35 份拆解里挑一种。
 2. 点「复制提示词」。
 3. 粘贴给 Claude Code、Cursor、Codex 或其他编程助手，告诉它你要做什么。
 
@@ -54,7 +54,7 @@ https://raw.githubusercontent.com/s045pd/awesome-ai-art/main/notes/017-drugondra
 保留这些特征，但主题、文案和品牌用我自己的，不要照搬原作画面或 Logo。
 ```
 
-34 份里的 12 份，点图看拆解，点名字看原作者：
+35 份里的 12 份，点图看拆解，点名字看原作者：
 
 <table>
 <tr>
@@ -125,7 +125,7 @@ jq -r 'select(.category == "print-halftone-dither" and .likes > 1000) | "\(.like
 | `media_type`、`media_urls`、`demo_urls` | 图片、视频或动图，以及附带的演示链接 |
 | `likes`、`bookmarks`、`reposts`、`views` | 收录时的互动数据 |
 | `text`、`created_at` | 帖子正文与发布时间 |
-| `notes`、`title`、`tags` | 仅 34 条含拆解的记录有 |
+| `notes`、`title`、`tags` | 仅 35 条含拆解的记录有 |
 
 收录只看一条：能不能用代码做出来。真人实拍、摄影、影视画面和实物照片都已剔除，完整规则见 [LIBRARY.md](LIBRARY.md)。
 

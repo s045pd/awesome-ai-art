@@ -5063,3 +5063,8 @@ Save this list and start creating!",x,竖屏火柴人喜剧短片：大白头细
 2135798342521430476,373,187,22,20158,game-ui-hud-art,devteamdrew,DreW,video,2026-12-23T18:03:00.000Z,https://x.com/devteamdrew/status/2135798342521430476,,,,"Chalk Run.
 
 Made using @claudeai Opus 5.6",x,Chalk Run：黑板粉笔手绘 × 线条抖动（Line Boil）× 彩色粉笔灰粒子横版动作游戏,深板岩绿黑板底 + 擦拭残留云雾与旧课残影 白色粉笔火柴人与手绘场景 黄 / 蓝 / 粉彩色粉笔按玩法语义分配 粉笔颗粒线条与持续线条抖动（Line Boil） 粉笔灰粒子、拖影与粉色命中爆裂 手写粉笔字 HUD 与 Boss RUBOUT 血条 彩色粉笔灰云爆发 + BOARD CLEAR + 板擦擦屏循环,横版视频（1280×720，41.6s，60fps，含音轨）/ 黑板粉笔手绘游戏画面 + 粒子动效,网页小游戏 / 独立游戏宣传页、教育课堂主题互动页、作品集 Hero、加载与转场动画、音乐视觉,2026-12-24,notes/018-devteamdrew-chalk-run-chalkboard-line-boil.md,018,
+2136167495530840419,195,166,18,8279,isometric-miniature-toon,chirovisuals,Chiro Visuals,video,2026-12-24T18:29:53.000Z,https://x.com/chirovisuals/status/2136167495530840419,,,,"Pick any capital on Earth and watch it build itself on the sea.
+
+Tidetown is a little city toy I made with Opus 5.6. Click to drop a house, hold to grow a tower. 
+
+21 architecture styles, all built by code in three.js.",x,Tidetown：Townscaper 式低多边形海上微缩城市 × 图形化纯色背景圆 × 21 种程序化建筑风格,纯色平面背景 + 中央同色系大圆（图形化太阳/月亮），随城市换色 不规则海岛平台：半透明青绿浅水 + 厚浅色泡沫边 + 沙色侧面地层 无描边低多边形圆润建筑，哑光材质 + 强 AO 21 种程序化建筑风格（Paris / Venice / Kyoto / Tokyo 等） 点击放房子弹性挤压拉伸弹出 + 白色涟漪，长按逐层长塔 右侧圆形调色板一键重上色，夜景暖色窗光 六边形地块低多边形地球选城 + 圆润玩具 UI,横版视频（1280×720，34.45s，60fps，含音轨）/ Three.js 低多边形 3D 海上城市玩具,Three.js 互动小游戏、旅游/城市主题互动页、品牌互动玩具、作品集 Hero、生成式城市展示,2026-12-24,notes/019-chirovisuals-tidetown-procedural-sea-diorama.md,019,
